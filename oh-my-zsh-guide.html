@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oh My Zsh 安装配置指南</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Crimson+Pro:wght@300;400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --bg: #0a0a0f;
+            --card-bg: #12121a;
+            --text: #c8c8d8;
+            --accent: #7b68ee;
+            --accent-glow: rgba(123, 104, 238, 0.3);
+            --border: #2a2a3a;
+            --code-bg: #1a1a24;
+            --success: #50fa7b;
+            --highlight: #ff79c6;
+        }
+        
+        body {
+            font-family: 'Noto Serif SC', 'Crimson Pro', serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(ellipse at 20% 0%, rgba(123, 104, 238, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(255, 121, 198, 0.05) 0%, transparent 50%);
+        }
+        
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+        
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--highlight));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.1em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 48px;
+            font-style: italic;
+        }
+        
+        .section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px 32px;
+            margin-bottom: 20px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+        
+        .section::before {
+            content: '✦';
+            position: absolute;
+            top: -10px;
+            left: 24px;
+            background: var(--bg);
+            padding: 0 8px;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+        
+        h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--accent);
+            margin-bottom: 16px;
+            letter-spacing: 0.05em;
+        }
+        
+        code {
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            background: var(--code-bg);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--highlight);
+        }
+        
+        pre {
+            background: var(--code-bg);
+            padding: 16px 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 12px 0;
+            border-left: 3px solid var(--accent);
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+            color: var(--success);
+        }
+        
+        p {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        
+        .note {
+            background: rgba(123, 104, 238, 0.1);
+            border: 1px solid rgba(123, 104, 238, 0.3);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin: 16px 0;
+        }
+        
+        ul {
+            margin: 12px 0;
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            color: #555;
+            font-size: 0.85rem;
+        }
+        
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        a:hover {
+            color: var(--highlight);
+        }
+        
+        .step-num {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            text-align: center;
+            background: var(--accent);
+            color: var(--bg);
+            border-radius: 50%;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Oh My Zsh</h1>
+        <p class="subtitle">终端 shell 配置指南</p>
+        
+        <div class="section">
+            <h2><span class="step-num">1</span>安装 Zsh</h2>
+            <pre><code>brew install zsh</code></pre>
+        </div>
+        
+        <div class="section">
+            <h2><span class="step-num">2</span>安装 Oh My Zsh</h2>
+            <p>由于网络原因无法直接访问 GitHub，使用 Gitee 镜像安装：</p>
+            <pre><code>git clone https://gitee.com/mirrors/oh-my-zsh.git ~/.oh-my-zsh && cp ~/.oh-my-zsh/templates/zshrc.zsh-template ~/.zshrc</code></pre>
+            <div class="note">
+                安装完成后运行 <code>source ~/.zshrc</code> 立即生效
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="step-num">3</span>安装插件</h2>
+            <p>zsh-autosuggestions（命令补全）+ zsh-syntax-highlighting（语法高亮）</p>
+            <pre><code>git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting</code></pre>
+            <p>编辑 <code>~/.zshrc</code>，找到 <code>plugins=(...)</code> 行，修改为：</p>
+            <pre><code>plugins=(zsh-autosuggestions zsh-syntax-highlighting)</code></pre>
+            <p>然后运行 <code>source ~/.zshrc</code> 生效</p>
+        </div>
+        
+        <div class="section">
+            <h2><span class="step-num">4</span>配置 Homebrew</h2>
+            <p>把 bash 配置中的 Homebrew 路径添加到 zsh：</p>
+            <pre><code>echo 'eval "$(/usr/local/bin/brew shellenv)"' >> ~/.zshrc
+source ~/.zshrc</code></pre>
+        </div>
+        
+        <div class="section">
+            <h2><span class="step-num">5</span>设置主题</h2>
+            <p>编辑 <code>~/.zshrc</code>，修改 <code>ZSH_THEME="..."</code></p>
+            <p>推荐主题：<code>agnoster</code>、<code>powerlevel10k</code>、<code>random</code></p>
+            <p>查看所有主题：<a href="https://github.com/ohmyzsh/ohmyzsh/wiki/Themes" target="_blank">Oh My Zsh Themes</a></p>
+        </div>
+        
+        <div class="section">
+            <h2><span class="step-num">6</span>设为默认 Shell</h2>
+            <pre><code>chsh -s /bin/zsh</code></pre>
+            <div class="note">重启终端后生效。改回 bash 用 <code>chsh -s /bin/bash</code></div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="step-num">7</span>迁移 Bash 配置</h2>
+            <p>查看原有配置：</p>
+            <pre><code>cat ~/.bash_profile ~/.bashrc</code></pre>
+            <p>将有用内容（PATH、alias、自定义函数等）复制到 <code>~/.zshrc</code> 末尾</p>
+        </div>
+        
+        <footer>
+            <p>Oh My Zsh · 让终端更优雅</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opencode Antigravity 配置指南 - 藏经阁手记</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+        
+        :root {
+            --ink-black: #1a1a1a;
+            --paper-beige: #f5f0e8;
+            --cinnabar: #c9372c;
+            --indigo: #2b4c7e;
+            --bamboo: #5a7247;
+            --gold: #d4a574;
+            --light-gray: #e8e4dc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Serif SC', 'SimSun', serif;
+            background: linear-gradient(135deg, #f5f0e8 0%, #ebe5d9 100%);
+            color: var(--ink-black);
+            line-height: 1.8;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(212, 165, 116, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(90, 114, 71, 0.03) 0%, transparent 50%);
+        }
+        
+        .scroll {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fffef8;
+            box-shadow: 
+                0 0 0 1px rgba(0,0,0,0.05),
+                0 20px 60px rgba(0,0,0,0.15),
+                inset 0 0 80px rgba(212, 165, 116, 0.05);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scroll::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--cinnabar), var(--indigo), var(--bamboo));
+            opacity: 0.8;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 60px 40px 40px;
+            border-bottom: 2px solid var(--light-gray);
+            position: relative;
+        }
+        
+        .header::after {
+            content: '❋';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fffef8;
+            padding: 0 20px;
+            color: var(--gold);
+            font-size: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--ink-black);
+            margin-bottom: 15px;
+            letter-spacing: 0.1em;
+        }
+        
+        .subtitle {
+            font-size: 1.1em;
+            color: var(--indigo);
+            font-style: italic;
+            letter-spacing: 0.15em;
+        }
+        
+        .meta {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #888;
+        }
+        
+        .content {
+            padding: 50px 60px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--cinnabar);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(201, 55, 44, 0.3);
+        }
+        
+        h2 {
+            font-size: 1.8em;
+            color: var(--indigo);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        h3 {
+            font-size: 1.3em;
+            color: var(--bamboo);
+            margin: 30px 0 15px;
+            padding-left: 20px;
+            border-left: 3px solid var(--bamboo);
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            text-indent: 2em;
+        }
+        
+        .note {
+            background: linear-gradient(135deg, #fff9f0 0%, #fff5e6 100%);
+            border-left: 4px solid var(--gold);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+            position: relative;
+        }
+        
+        .note::before {
+            content: '注';
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: var(--gold);
+            color: white;
+            padding: 2px 12px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+        
+        .warning {
+            background: linear-gradient(135deg, #fdf2f2 0%, #ffe6e6 100%);
+            border-left-color: var(--cinnabar);
+        }
+        
+        .warning::before {
+            content: '警';
+            background: var(--cinnabar);
+        }
+        
+        .success {
+            background: linear-gradient(135deg, #f0f7f0 0%, #e6f3e6 100%);
+            border-left-color: var(--bamboo);
+        }
+        
+        .success::before {
+            content: '成';
+            background: var(--bamboo);
+        }
+        
+        pre {
+            background: var(--ink-black);
+            color: #e8e4dc;
+            padding: 25px 30px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin: 20px 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        pre::before {
+            content: '命令';
+            position: absolute;
+            top: 0;
+            right: 20px;
+            background: var(--indigo);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 0 0 8px 8px;
+            font-size: 0.75em;
+            font-family: 'Noto Serif SC', serif;
+        }
+        
+        code {
+            background: rgba(212, 165, 116, 0.15);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            color: var(--indigo);
+            font-size: 0.9em;
+        }
+        
+        .step-box {
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .step-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        
+        .step-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--cinnabar);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .step-title::before {
+            content: '◆';
+            color: var(--gold);
+        }
+        
+        ul, ol {
+            margin: 15px 0 15px 2em;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 50px 0;
+            color: var(--gold);
+            font-size: 1.5em;
+            letter-spacing: 2em;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 2px solid var(--light-gray);
+            color: #888;
+            font-size: 0.9em;
+        }
+        
+        .seal {
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            background: var(--cinnabar);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin: 30px auto;
+            box-shadow: 0 4px 15px rgba(201, 55, 44, 0.4);
+            transform: rotate(-5deg);
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .scroll {
+                box-shadow: none;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll">
+        <div class="header">
+            <h1>Opencode Antigravity 配置指南</h1>
+            <div class="subtitle">—— 通达 Google 云端大模型之秘籍 ——</div>
+            <div class="meta">著于乙巳年正月 · 藏经阁手记</div>
+        </div>
+        
+        <div class="content">
+            <!-- 引言 -->
+            <div class="section">
+                <h2><span class="section-number">序</span> 缘起</h2>
+                <p>
+                    Antigravity 乃 Google 云端 IDE 之通道，可借 OAuth 认证之法，
+                    调用 Claude Opus、Sonnet 及 Gemini 等绝世大模型。
+                    本指南详述配置之道，助君打通天地玄关，畅通无阻。
+                </p>
+                
+                <div class="warning note">
+                    <strong>风险警示：</strong>此乃非官方之术，或违 Google 之规。用之者当知风险，
+                    或致账号受限。当用久用之账号，切勿以新号尝试。
+                </div>
+            </div>
+            
+            <div class="divider">❋ ❋ ❋</div>
+            
+            <!-- 第一步：安装插件 -->
+            <div class="section">
+                <h2><span class="section-number">壹</span> 筑基 - 安装插件</h2>
+                
+                <div class="step-box">
+                    <div class="step-title">配置 opencode.json</div>
+                    <p style="text-indent: 0;">
+                        于 <code>~/.config/opencode/</code> 目录下创建或修改 <code>opencode.json</code> 文件，
+                        添入 Antigravity 插件及模型定义。
+                    </p>
+                    
+                    <pre>{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["opencode-antigravity-auth@latest"],
+  "provider": {
+    "google": {
+      "models": {
+        "antigravity-claude-sonnet-4-6": {
+          "name": "Claude Sonnet 4.6 (Antigravity)",
+          "limit": { "context": 200000, "output": 64000 },
+          "modalities": { 
+            "input": ["text", "image", "pdf"], 
+            "output": ["text"] 
+          }
+        },
+        "antigravity-claude-sonnet-4-6-thinking": {
+          "name": "Claude Sonnet 4.6 Thinking (Antigravity)",
+          "limit": { "context": 200000, "output": 64000 },
+          "modalities": { 
+            "input": ["text", "image", "pdf"], 
+            "output": ["text"] 
+          },
+          "variants": {
+            "low": { "thinkingConfig": { "thinkingBudget": 8192 } },
+            "max": { "thinkingConfig": { "thinkingBudget": 32768 } }
+          }
+        },
+        "antigravity-claude-opus-4-6-thinking": {
+          "name": "Claude Opus 4.6 Thinking (Antigravity)",
+          "limit": { "context": 200000, "output": 64000 },
+          "modalities": { 
+            "input": ["text", "image", "pdf"], 
+            "output": ["text"] 
+          },
+          "variants": {
+            "low": { "thinkingConfig": { "thinkingBudget": 8192 } },
+            "max": { "thinkingConfig": { "thinkingBudget": 32768 } }
+          }
+        },
+        "antigravity-gemini-3-pro": {
+          "name": "Gemini 3 Pro (Antigravity)",
+          "limit": { "context": 1048576, "output": 65535 },
+          "modalities": { 
+            "input": ["text", "image", "pdf"], 
+            "output": ["text"] 
+          },
+          "variants": {
+            "low": { "thinkingLevel": "low" },
+            "high": { "thinkingLevel": "high" }
+          }
+        },
+        "antigravity-gemini-3-flash": {
+          "name": "Gemini 3 Flash (Antigravity)",
+          "limit": { "context": 1048576, "output": 65536 },
+          "modalities": { 
+            "input": ["text", "image", "pdf"], 
+            "output": ["text"] 
+          },
+          "variants": {
+            "minimal": { "thinkingLevel": "minimal" },
+            "low": { "thinkingLevel": "low" },
+            "medium": { "thinkingLevel": "medium" },
+            "high": { "thinkingLevel": "high" }
+          }
+        }
+      }
+    }
+  }
+}</pre>
+                </div>
+                
+                <div class="note">
+                    <strong>注：</strong>所列模型仅为部分示例，完整配置可根据需要增减。
+                    Sonnet 4.5 已下线，务必使用 4.6 版本。
+                </div>
+            </div>
+            
+            <div class="divider">❋ ❋ ❋</div>
+            
+            <!-- 第二步：配置代理 -->
+            <div class="section">
+                <h2><span class="section-number">贰</span> 通络 - 配置代理</h2>
+                
+                <p>
+                    因 Google 服务在特定网络环境下难以直接通达，需借 Clash Verge 等代理工具之力。
+                    然终端不自动承继系统代理，需显式配置。
+                </p>
+                
+                <h3>2.1 查验代理端口</h3>
+                <div class="step-box">
+                    <div class="step-title">测试 Clash Verge 端口</div>
+                    <p style="text-indent: 0;">
+                        开启 Clash Verge 全局模式后，测试常用端口（通常为 7890 或 7897）：
+                    </p>
+                    <pre># 测试 7890 端口
+curl -x http://127.0.0.1:7890 -I https://accounts.google.com --max-time 10
+
+# 测试 7897 端口  
+curl -x http://127.0.0.1:7897 -I https://accounts.google.com --max-time 10
+
+# 成功标志：看到 HTTP/2 200 或 HTTP/2 302 响应</pre>
+                </div>
+                
+                <div class="success note">
+                    <strong>功成：</strong>若见 <code>HTTP/2 200</code> 或 <code>HTTP/2 302</code> 之响应，
+                    即证明代理通达，可继续下一步。
+                </div>
+                
+                <h3>2.2 设置环境变量</h3>
+                <div class="step-box">
+                    <div class="step-title">临时配置（当前终端）</div>
+                    <pre>export HTTPS_PROXY=http://127.0.0.1:7897
+export HTTP_PROXY=http://127.0.0.1:7897</pre>
+                    <p style="text-indent: 0; margin-top: 15px;">
+                        此乃临时之计，终端关闭即失效。
+                    </p>
+                </div>
+                
+                <div class="step-box">
+                    <div class="step-title">永久配置（全局生效）</div>
+                    <pre># 写入 ~/.bashrc（适用于 bash shell）
+echo 'export HTTPS_PROXY=http://127.0.0.1:7897' >> ~/.bashrc
+echo 'export HTTP_PROXY=http://127.0.0.1:7897' >> ~/.bashrc
+source ~/.bashrc</pre>
+                    <p style="text-indent: 0; margin-top: 15px;">
+                        此后每次新开终端，代理自动生效。然此法影响全局，非必要不推荐。
+                    </p>
+                </div>
+            </div>
+            
+            <div class="divider">❋ ❋ ❋</div>
+            
+            <!-- 第三步：OAuth 认证 -->
+            <div class="section">
+                <h2><span class="section-number">叁</span> 认证 - OAuth 登录</h2>
+                
+                <p>
+                    配置既毕，需借 Google 账号完成 OAuth 认证，获取通行令牌。
+                </p>
+                
+                <div class="step-box">
+                    <div class="step-title">执行认证命令</div>
+                    <pre># 确保代理已设置
+export HTTPS_PROXY=http://127.0.0.1:7897
+export HTTP_PROXY=http://127.0.0.1:7897
+
+# 启动认证流程
+opencode auth login</pre>
+                </div>
+                
+                <h3>认证流程详解</h3>
+                <ol>
+                    <li><strong>选 provider：</strong>选择 "google" 选项</li>
+                    <li><strong>浏览器跳转：</strong>自动打开浏览器进行 Google 登录</li>
+                    <li><strong>授权确认：</strong>允许 opencode-antigravity-auth 访问权限</li>
+                    <li><strong>回调完成：</strong>认证成功后返回终端</li>
+                </ol>
+                
+                <div class="success note">
+                    <strong>成：</strong>认证成功后，将于 <code>~/.config/opencode/antigravity-accounts.json</code> 生成账号信息，
+                    内含 refreshToken、deviceId 等密钥。
+                </div>
+                
+                <div class="warning note">
+                    <strong>警：</strong>若遇 "Authentication failed: Unable to connect" 之错，
+                    必因代理未设或网络不通。请先验 <code>curl</code> 测试命令。
+                </div>
+            </div>
+            
+            <div class="divider">❋ ❋ ❋</div>
+            
+            <!-- 第四步：创建启动脚本 -->
+            <div class="section">
+                <h2><span class="section-number">肆</span> 利器 - 创建启动脚本</h2>
+                
+                <p>
+                    为便于每次使用，且不影响全局环境，当创建专用启动脚本。
+                    此乃项目级配置之法，最为稳妥。
+                </p>
+                
+                <div class="step-box">
+                    <div class="step-title">创建脚本文件</div>
+                    <p style="text-indent: 0;">
+                        于 <code>/Users/leaves/my/</code> 目录创建 <code>opencode-with-proxy</code> 脚本：
+                    </p>
+                    <pre>#!/bin/zsh
+# OpenCode with Clash Verge Proxy
+# Usage: ./opencode-with-proxy [opencode arguments]
+# 
+# 此乃带代理之启动器，确保 Antigravity 模型畅通无阻
+# 使用完整路径调用 opencode，避免环境变量问题
+# 适配 macOS 默认 zsh shell
+
+export HTTPS_PROXY=http://127.0.0.1:7897
+export HTTP_PROXY=http://127.0.0.1:7897
+
+/usr/local/Cellar/opencode/1.2.6/bin/opencode "$@"</pre>
+                    <p style="text-indent: 0; margin-top: 15px;">
+                        <strong>脚本详解：</strong>
+                    </p>
+                    <ul style="margin-left: 2em;">
+                        <li><code>#!/bin/zsh</code> - 指定使用 zsh 解释器（macOS 默认）</li>
+                        <li><code>export HTTPS_PROXY</code> - 设置 HTTPS 代理环境变量</li>
+                        <li><code>export HTTP_PROXY</code> - 设置 HTTP 代理环境变量</li>
+                        <li><code>/usr/local/Cellar/opencode/1.2.6/bin/opencode</code> - opencode 的完整安装路径（Homebrew Cellar）</li>
+                        <li><code>"$@"</code> - 传递所有命令行参数给 opencode</li>
+                    </ul>
+                </div>
+                
+                <div class="step-box">
+                    <div class="step-title">赋予执行权限</div>
+                    <pre>chmod +x /Users/leaves/my/opencode-with-proxy</pre>
+                </div>
+                
+                <h3>使用方法</h3>
+                <div class="step-box">
+                    <div class="step-title">直接运行</div>
+                    <pre># 交互式 TUI 模式（推荐日常使用）
+/Users/leaves/my/opencode-with-proxy
+
+# 界面说明：
+# - 底部输入框可输入问题，按 Enter 发送
+# - 按 Tab 切换面板，方向键浏览历史
+# - 按 ESC 后按 q 退出
+
+# 单次运行模式（快速提问）
+/Users/leaves/my/opencode-with-proxy run "你的问题" \
+    --model=google/antigravity-claude-sonnet-4-6
+
+# Thinking 模型（带思考过程，适合复杂问题）
+/Users/leaves/my/opencode-with-proxy run "复杂问题" \
+    --model=google/antigravity-claude-opus-4-6-thinking \
+    --variant=low
+
+# 切换模型示例（在 TUI 中按 ctrl+t）
+# 可用模型列表：
+# - google/antigravity-claude-sonnet-4-6
+# - google/antigravity-claude-sonnet-4-6-thinking
+# - google/antigravity-claude-opus-4-6-thinking
+# - google/antigravity-gemini-3-pro
+# - google/antigravity-gemini-3-flash</pre>
+                </div>
+                
+                <div class="note">
+                    <strong>注：</strong>每次使用前，务必确认 Clash Verge 已开启且为全局模式。
+                    若遇模型无响应，十有八九乃代理未生效所致。
+                </div>
+            </div>
+            
+            <div class="divider">❋ ❋ ❋</div>
+            
+            <!-- 第五步：故障排查 -->
+            <div class="section">
+                <h2><span class="section-number">伍</span>  troubleshoot - 故障排查</h2>
+                
+                <h3>常见症状与对策</h3>
+                
+                <div class="step-box">
+                    <div class="step-title">症状一：模型切换后无响应</div>
+                    <p style="text-indent: 0;">
+                        <strong>病因：</strong>当前 opencode TUI 会话未继承代理环境变量。
+                    </p>
+                    <p style="text-indent: 0;">
+                        <strong>对策：</strong>退出当前会话，使用脚本重新启动。
+                    </p>
+                    <pre># 退出当前 opencode
+# 然后：
+/Users/leaves/my/opencode-with-proxy</pre>
+                </div>
+                
+                <div class="step-box">
+                    <div class="step-title">症状二：Claude Sonnet 4.5 不可用</div>
+                    <p style="text-indent: 0;">
+                        <strong>病因：</strong>Google 已下线 4.5 版本，需更新至 4.6。
+                    </p>
+                    <p style="text-indent: 0;">
+                        <strong>对策：</strong>修改 <code>opencode.json</code>，将模型名中的 <code>4-5</code> 改为 <code>4-6</code>。
+                    </p>
+                    <pre># 旧名称（已失效）
+google/antigravity-claude-sonnet-4-5
+
+# 新名称（可用）
+google/antigravity-claude-sonnet-4-6</pre>
+                </div>
+                
+                <div class="step-box">
+                    <div class="step-title">症状三：认证失败，无法连接</div>
+                    <p style="text-indent: 0;">
+                        <strong>病因：</strong>网络不通或代理未生效。
+                    </p>
+                    <p style="text-indent: 0;">
+                        <strong>对策：</strong>先验证代理连通性，再执行认证。
+                    </p>
+                    <pre># 验证代理
+curl -x http://127.0.0.1:7897 -I https://accounts.google.com
+
+# 确认看到 HTTP/2 响应后，再运行
+export HTTPS_PROXY=http://127.0.0.1:7897
+opencode auth login</pre>
+                </div>
+                
+                <div class="step-box">
+                    <div class="step-title">症状四：脚本启动报错 "opencode: command not found"</div>
+                    <p style="text-indent: 0;">
+                        <strong>病因：</strong>脚本中直接使用 <code>opencode</code> 命令，但系统无法在当前环境找到该命令。
+                        此乃终端环境变量未正确传递所致，常见于 kill 进程后重新启动之场景。
+                    </p>
+                    <p style="text-indent: 0;">
+                        <strong>对策：</strong>修改脚本，使用 opencode 之完整路径。
+                    </p>
+                    <pre># 第一步：查找 opencode 完整路径
+which opencode
+# 可能输出：/usr/local/bin/opencode (symlink)
+
+# 或者直接查看 Homebrew Cellar 目录
+ls -la /usr/local/Cellar/opencode/*/bin/opencode
+# 示例输出：/usr/local/Cellar/opencode/1.2.6/bin/opencode
+
+# 第二步：修改脚本，将 opencode 改为完整路径
+# 编辑 /Users/leaves/my/opencode-with-proxy 文件
+# 将最后一行改为（使用直接路径，避免 symlink 问题）：
+/usr/local/Cellar/opencode/1.2.6/bin/opencode "$@"
+
+# 完整脚本示例：
+#!/bin/zsh
+export HTTPS_PROXY=http://127.0.0.1:7897
+export HTTP_PROXY=http://127.0.0.1:7897
+/usr/local/Cellar/opencode/1.2.6/bin/opencode "$@"</pre>
+                    <p style="text-indent: 0; margin-top: 15px;">
+                        <strong>查进程 ID 之法：</strong>若需终止卡死之 opencode 进程，可用如下命令查看进程号：
+                    </p>
+                    <pre># 查看所有 opencode 进程
+ps aux | grep opencode | grep -v grep
+
+# 输出示例：
+# leaves  2853  75.4  8.1  ...  opencode
+# leaves  1737  31.6  6.1  ...  opencode
+#        ↑ 此为进程 ID (PID)
+
+# 终止所有 opencode 进程
+killall opencode
+# 或强制终止指定进程
+kill -9 2853 1737</pre>
+                </div>
+            </div>
+            
+            <div class="divider">❋ ❋ ❋</div>
+            
+            <!-- 结语 -->
+            <div class="section">
+                <h2><span class="section-number">跋</span> 结语</h2>
+                <p>
+                    至此，Opencode Antigravity 配置之道已尽述矣。依此法而行，
+                    当可畅游 Claude Opus、Gemini Pro 等绝世大模型之间，如入无人之境。
+                </p>
+                <p>
+                    然须谨记：此乃借道之术，当怀敬畏之心。用之有度，不可滥用。
+                    如遇账号受限，乃天意使然，当泰然处之。
+                </p>
+                
+                <div style="text-align: center; margin: 40px 0;">
+                    <div class="seal">
+                        <span style="writing-mode: vertical-rl; text-orientation: upright;">功成</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>此文献于有缘人 · 愿君修道有成</p>
+            <p style="margin-top: 10px; font-size: 0.8em;">
+                乙巳年正月廿二 · 于藏经阁
+            </p>
+        </div>
+    </div>
+</body>
+</html>
